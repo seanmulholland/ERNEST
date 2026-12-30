@@ -61,11 +61,14 @@ function initKeyListener () {
 }
 
 
-// Scrolls the text container to be stay visible as text gets appended onto it
+// Keeps the newest text visible. Call after appending: moves the container up by exactly
+// the amount it overflows the wrapper, leaving two lines of space below the text.
 function scroll() {
-	if (textContainer.height() + textContainer.position().top >= textWrapper.height() - 100) {
+	var lineHeight = parseFloat(textContainer.css('font-size')) * 1.2;
+	var overflow = textContainer.position().top + textContainer.outerHeight() + 2 * lineHeight - textWrapper.height();
+	if (overflow > 0) {
 		textContainer.css({
-	    top: "-=50",
+	    top: "-=" + overflow,
 	  });
 	}
 }
@@ -73,8 +76,8 @@ function scroll() {
 // Recursively calls typeSentence to produce the typing flow
 // This function is asyncronous so requires the use of a callback to allow for sequential typing to work
 function typeSentence(sentence, index, callback) {
-	scroll();
 	textContainer.append(sentence.charAt(index));
+	scroll();
 	index += 1;
 	if (index < sentence.length) {
 		typingTimeout = setTimeout(function(){
@@ -98,9 +101,9 @@ function questionAnswered() {
 
 // Instant display of sentence
 function displaySentence(sentence) {
-	scroll();
 	textContainer.append('<p>');
 	textContainer.append(sentence);
+	scroll();
 }
 
 // Generates the animating block that functions as a tip for the user to type

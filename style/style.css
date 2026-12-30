@@ -245,7 +245,7 @@ canvas {
 
 #graphBox svg {
 	height: 100%;
-	width: 720px;
+	width: 100%;
 	position: absolute;
 	margin: auto;
 	left: 0;
@@ -253,6 +253,18 @@ canvas {
 }
 #graphBox rect {
 	background-color: #5daf2a;
+}
+
+
+/* REPORT CARD — cap text by height too, so it fits wide, short windows */
+
+#reportCard .infoBox {
+	font-size: min(var(--tv-text-base), 3.4cqh);
+}
+
+#reportCard .pre {
+	font-size: min(var(--tv-text-xs), 2.4cqh);
+	margin-top: 0;
 }
 
 

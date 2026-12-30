@@ -38,6 +38,16 @@ The report card's key hints match the mode. Where the on-screen keys show, it le
 
 Any restart also cancels the pending 15-second auto-restarts (Y/N prompt and report card), with or without the flag, so a manual restart is never followed by a second one.
 
+## Small windows
+
+These apply with or without the flag. Iframes ignore the `width=1024` viewport tag, so embeds on a phone get the real, small size.
+
+- **Chat** (`js/typing.js`): `scroll()` runs after text is appended and moves the text up by the measured overflow, leaving two lines of space below. The current question and its prompt stay visible.
+- **Bar chart** (`js/barchart.js`): the SVG has a `viewBox` and fills its window's width, so bars and labels scale together.
+- **Report card** (`style/style.css`): text size is capped by the window's height as well as its width, so wide, short windows show the whole card.
+
+Checked embedded at 266x205, 347x264 and 728x560. At 266x205 everything fits, but the text is very small.
+
 ## Embedding
 
 ```html

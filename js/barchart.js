@@ -14,7 +14,10 @@ var x = d3.scale.linear()
 var y = d3.scale.linear()
 	.domain([0,1]).range([0, height]);
 
-var svg = d3.select("#graphBox").append("svg");
+// viewBox scales the chart to fit its window at any size
+var svg = d3.select("#graphBox").append("svg")
+	.attr("viewBox", "-10 0 720 126")
+	.attr("preserveAspectRatio", "xMidYMax meet");
 
 svg.selectAll("rect").
 	data(emotionData).
@@ -46,7 +49,7 @@ svg.selectAll("text.yAxis").
 	attr("y", height).
 	attr("dx", -barWidth/2).
 	attr("text-anchor", "middle").
-	attr("style", "font-size: 31").
+	attr("style", "font-size: 24px").
 	text(function(datum) { return datum.emotion;}).
 	attr("transform", "translate(0, 18)").
 	attr("class", "yAxis").
