@@ -56,7 +56,23 @@ var supabaseClient = null;
 var SUPABASE_URL = '%%SUPABASE_URL%%';  // Injected at build time by Netlify
 var SUPABASE_PUBLISHABLE_KEY = '%%SUPABASE_PUBLISHABLE_KEY%%';  // Injected at build time (read-only publishable key)
 
+// Embedded = ?monitor=false AND running inside an iframe
+function isEmbedded() {
+	return document.documentElement.classList.contains('no-monitor') && window.parent !== window;
+}
+
+// Embedded restart (R key and on-screen R key): close any open popups, then reset
+function restartEmbedded() {
+	$( '#about' ).hide();
+	if (typeof dashboardState !== 'undefined' && dashboardState.visible) toggleDashboard();
+	resetAlize();
+}
+
 function initVariables() {
+	if (isEmbedded()) {
+		$( '.standalone-only' ).hide();
+		$( '.embedded-only' ).show();
+	}
   // Screen container for TV frame
 	screenContainer = document.getElementById('screen-content');
   // Face contour overlay
@@ -97,6 +113,9 @@ function mapEmotionName(key) {
 function resetAlize() {
 	clearTimeout(typingTimeout);
 	clearInterval(blockInterval);
+	// Cancel pending auto-restarts so a manual restart isn't followed by a second one
+	clearTimeout(exitExperienceTimeout); // Y/N inactivity
+	clearTimeout(window.reportTimeout); // report card (implicit global, unset until first shown)
 	foundFace = false;
 	faceDistance = faceLow;
 	faceDetectionIsCurrent = false;
@@ -149,14 +168,21 @@ document.onkeydown = function(evt) {
         isEscape = (evt.keyCode == 27);
     }
     if (isEscape) {
-        // Dismiss popups in layer order, then reset
+        // Dismiss popups in layer order, then reset (or, when embedded, ask the host page to close us)
         if ($('#about').is(':visible')) {
             $('#about').hide();
         } else if (typeof dashboardState !== 'undefined' && dashboardState.visible) {
             toggleDashboard();
+        } else if (isEmbedded()) {
+            window.parent.postMessage({ ernest: 'leave' }, '*');
         } else {
             resetAlize();
         }
+    }
+
+    // R restarts when embedded — modifiers are ignored so Cmd/Ctrl+R still reloads
+    if (isEmbedded() && (evt.key == 'r' || evt.key == 'R') && !evt.metaKey && !evt.ctrlKey && !evt.altKey) {
+        restartEmbedded();
     }
 
     if ("key" in evt) {

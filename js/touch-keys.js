@@ -7,9 +7,12 @@ $(function() {
 		document.body.classList.add('touch-device');
 	}
 
-	// ESC key — dismiss popups in layer order, then reset
+	// ESC key — dismiss popups in layer order, then reset. When embedded, it's an R (restart) key.
+	if (isEmbedded()) $('#key-esc').text('R');
 	$('#key-esc').on('click', function() {
-		if ($('#about').is(':visible')) {
+		if (isEmbedded()) {
+			restartEmbedded();
+		} else if ($('#about').is(':visible')) {
 			$('#about').hide();
 		} else if (typeof dashboardState !== 'undefined' && dashboardState.visible) {
 			toggleDashboard();
