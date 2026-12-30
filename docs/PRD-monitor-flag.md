@@ -34,7 +34,7 @@
 | `R` | Closes About and the dashboard, then restarts. Ignored with Cmd, Ctrl or Alt held, so browser reload still works | Does nothing |
 | On-screen `ESC` key | Labeled `R`, restarts like the `R` key | Labeled `ESC`, same as the `ESC` key |
 
-The report card's key hints match the mode.
+The report card's key hints match the mode. Where the on-screen keys show, it leaves out the `ESC` hint, because there is no such key to tap.
 
 Any restart also cancels the pending 15-second auto-restarts (Y/N prompt and report card), with or without the flag, so a manual restart is never followed by a second one.
 

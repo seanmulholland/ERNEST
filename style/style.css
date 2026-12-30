@@ -865,6 +865,11 @@ canvas {
 		--touch-strip: clamp(56px, 16vh, 88px);
 	}
 
+	/* No on-screen leave key, so don't mention one */
+	.no-monitor .touch-device .leave-hint {
+		display: none;
+	}
+
 	.no-monitor #touch-keys {
 		bottom: 0;
 		height: var(--touch-strip);
