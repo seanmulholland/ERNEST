@@ -73,3 +73,4 @@ No build system, package manager, or install step. Open `index.html` directly in
 - `resetAlize()` in `variables.js` handles full state reset (called on ESC or timeout)
 - `?` key toggles a help/debug overlay
 - All emotion models are pre-computed coefficient arrays — no training happens at runtime
+- `?monitor=false` hides the TV frame for iframe embedding (`.no-monitor` class on `<html>`; see `docs/PRD-monitor-flag.md`)

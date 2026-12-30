@@ -817,3 +817,87 @@ canvas {
 	overflow-y: auto;
 	-webkit-overflow-scrolling: touch;
 }
+
+/* ===== EMBED MODE (?monitor=false) — no TV frame, screen fills the viewport ===== */
+/* Scanlines, scan bar and flicker are intentionally kept. */
+
+.no-monitor {
+	--touch-strip: 0px;
+}
+
+.no-monitor body {
+	display: block;
+	background: #000;
+}
+
+.no-monitor .pvm-container {
+	width: 100%;
+	height: calc(100vh - var(--touch-strip));
+	max-height: none;
+	aspect-ratio: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: #000;
+}
+
+.no-monitor .bezel {
+	padding: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: #000;
+}
+
+.no-monitor .screen-wrapper {
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.no-monitor .controls {
+	display: none;
+}
+
+/* Touch: one row of compact keys in a strip below the screen, so they never cover the chat */
+@media not all and (hover: hover) and (pointer: fine) {
+	.no-monitor .touch-device {
+		--touch-strip: clamp(56px, 16vh, 88px);
+	}
+
+	.no-monitor #touch-keys {
+		bottom: 0;
+		height: var(--touch-strip);
+		box-sizing: border-box;
+		padding: 6px 8px 14px;
+		gap: 8px;
+		align-items: stretch;
+	}
+
+	.no-monitor .touch-group {
+		flex: 1;
+		flex-direction: row;
+		align-items: stretch;
+		gap: 8px;
+		max-width: 360px;
+	}
+
+	.no-monitor .touch-row {
+		flex: 1;
+		align-items: stretch;
+		gap: 8px;
+	}
+
+	.no-monitor #touch-group-nav .touch-row:last-child {
+		flex: 2;
+	}
+
+	.no-monitor .keycap {
+		flex: 1;
+		width: auto;
+		height: auto;
+		min-width: 0;
+		min-height: 0;
+		font-size: clamp(18px, 5vw, 32px);
+	}
+}

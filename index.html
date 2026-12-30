@@ -7,7 +7,16 @@
 	<link rel="icon" href="data:,">
 	<link href="https://fonts.googleapis.com/css?family=VT323" rel="stylesheet">
 	<link rel="stylesheet" type="text/css" href="style/style.css">
-	 <meta http-equiv="refresh" content="1200">
+	<script>
+		// ?monitor=false hides the TV frame so ERNEST can be embedded in an iframe.
+		// Runs in the head so the frame never flashes before the class is applied.
+		if (new URLSearchParams(window.location.search).get('monitor') === 'false') {
+			document.documentElement.classList.add('no-monitor');
+		} else {
+			// Standalone / installation mode: reload every 20 minutes
+			setTimeout(function() { window.location.reload(); }, 1200 * 1000);
+		}
+	</script>
 
 </head>
 

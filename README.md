@@ -18,6 +18,16 @@ ERNEST presents itself as a retro terminal-style AI character who engages you in
 
 https://ernest-azile.netlify.app
 
+## Embedding
+
+Add `?monitor=false` to remove the CRT monitor frame and fill an iframe (4:3 works best):
+
+```html
+<iframe src="https://ernest.seanmulholland.com/?monitor=false" allow="camera" title="ERNEST"></iframe>
+```
+
+`allow="camera"` is required. See `docs/PRD-monitor-flag.md` for details.
+
 ## Running Locally
 
 Requires a local HTTP server (manifest and Supabase SDK need `fetch`):
